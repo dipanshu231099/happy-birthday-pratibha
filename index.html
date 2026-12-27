@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Pratibha Raj!</title>
+  <meta name="description" content="A special birthday card for Pratibha Raj from Dipanshu, Apoorva and Ananya." />
+  <meta property="og:title" content="Happy Birthday Pratibha Raj! 🌸🎂" />
+  <meta property="og:description" content="Tap to open your animated birthday card — with all our love, Dipanshu, Apoorva and Ananya." />
+  <meta property="og:type" content="website" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-1: #fbf4ef;
+      --bg-2: #f4e6de;
+      --paper-front: #fdf9f4;
+      --paper-back: #fffcf8;
+      --border: #e5d2be;
+      --gold: #c99a52;
+      --gold-soft: rgba(201, 154, 82, 0.45);
+      --plum: #6b2d42;
+      --rose-text: #9a6554;
+      --body-text: #4a353c;
+    }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: radial-gradient(circle at 20% 15%, #fff8f2 0%, var(--bg-1) 45%, var(--bg-2) 100%);
+      color: var(--body-text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100dvh;
+      padding: 20px 16px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #petalCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .stage {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      z-index: 10;
+      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .card-scene {
+      perspective: 1600px;
+      width: 100%;
+    }
+
+    .card-flipper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      min-height: 510px;
+      transform-style: preserve-3d;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .card-flipper.is-open {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 26px 24px;
+      border: 1px solid var(--border);
+      box-shadow:
+        0 24px 55px rgba(107, 45, 66, 0.13),
+        0 8px 20px rgba(107, 45, 66, 0.08),
+        inset 0 0 40px rgba(201, 154, 82, 0.06);
+    }
+
+    .card-front {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(243, 196, 206, 0.18), transparent 55%),
+        radial-gradient(circle at 50% 100%, rgba(242, 198, 182, 0.16), transparent 55%),
+        var(--paper-front);
+    }
+
+    .card-back {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.7), transparent 70%),
+        var(--paper-back);
+      transform: rotateY(180deg);
+      padding: 32px 28px;
+    }
+
+    .gold-frame {
+      position: absolute;
+      inset: 14px;
+      border: 1.5px solid var(--gold-soft);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    .gold-frame::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 0.75px solid rgba(201, 154, 82, 0.25);
+      border-radius: 10px;
+    }
+
+    .floral-svg {
+      width: 100%;
+      height: 88px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .floral-bottom {
+      transform: rotate(180deg);
+      height: 68px;
+      opacity: 0.85;
+    }
+
+    .center-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin: auto 0;
+      padding: 0 8px;
+    }
+
+    .eyebrow {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--rose-text);
+      margin-bottom: 12px;
+    }
+
+    .script-title {
+      font-family: "Brush Script MT", "Segoe Script", "Snell Roundhand", Georgia, cursive;
+      font-size: clamp(46px, 12vw, 62px);
+      line-height: 1.08;
+      font-weight: 400;
+      color: var(--plum);
+      text-shadow: 0 2px 10px rgba(107, 45, 66, 0.08);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 14px 0 16px;
+      color: var(--gold);
+      font-size: 14px;
+    }
+
+    .divider-line {
+      height: 1px;
+      width: 48px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .recipient-front {
+      font-style: italic;
+      font-size: clamp(20px, 5vw, 24px);
+      color: #5a3843;
+      margin-bottom: 18px;
+    }
+
+    .tap-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: #7a523e;
+      background: rgba(201, 154, 82, 0.16);
+      border: 1px solid rgba(201, 154, 82, 0.35);
+      padding: 8px 18px;
+      border-radius: 999px;
+      animation: softPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes softPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(201, 154, 82, 0.25);
+      }
+      50% {
+        transform: scale(1.03);
+        box-shadow: 0 0 0 8px rgba(201, 154, 82, 0);
+      }
+    }
+
+    .inside-salutation {
+      font-style: italic;
+      font-size: clamp(22px, 5.5vw, 26px);
+      color: var(--plum);
+      margin-bottom: 18px;
+    }
+
+    .inside-message {
+      font-size: clamp(14.5px, 3.8vw, 16px);
+      line-height: 1.75;
+      color: var(--body-text);
+      margin-bottom: 14px;
+    }
+
+    .closing-block {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(201, 154, 82, 0.28);
+    }
+
+    .closing-label {
+      font-style: italic;
+      font-size: 14px;
+      color: #8a5a66;
+      margin-bottom: 6px;
+    }
+
+    .signature {
+      font-family: "Brush Script MT", "Segoe Script", "Snell Roundhand", Georgia, cursive;
+      font-size: clamp(26px, 6.5vw, 32px);
+      line-height: 1.2;
+      color: var(--plum);
+    }
+
+    .sparkles-bottom {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: var(--gold);
+      letter-spacing: 0.4em;
+      font-size: 12px;
+      padding-top: 6px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(107, 45, 66, 0.22);
+      background: rgba(255, 252, 248, 0.85);
+      color: var(--plum);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 2px 10px rgba(107, 45, 66, 0.06);
+    }
+
+    .btn:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(107, 45, 66, 0.1);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: var(--plum);
+      color: #fff9f5;
+      border-color: var(--plum);
+    }
+
+    .btn-primary:hover {
+      background: #7c354d;
+    }
+
+    @media (max-width: 420px) {
+      .card-flipper {
+        min-height: 470px;
+      }
+      .card-face {
+        padding: 22px 18px;
+      }
+      .card-back {
+        padding: 26px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="petalCanvas" aria-hidden="true"></canvas>
+
+  <main class="stage">
+    <div class="card-scene">
+      <div id="cardFlipper" class="card-flipper" role="button" tabindex="0" aria-label="Tap to open birthday card">
+        <!-- FRONT COVER -->
+        <section class="card-face card-front">
+          <div class="gold-frame" aria-hidden="true"></div>
+
+          <svg viewBox="0 0 400 110" class="floral-svg" aria-hidden="true">
+            <g opacity="0.92">
+              <path d="M200,96 C168,70 118,64 68,32" fill="none" stroke="#8aa38c" stroke-width="2" />
+              <path d="M200,96 C232,70 282,64 332,32" fill="none" stroke="#8aa38c" stroke-width="2" />
+              <ellipse cx="132" cy="58" rx="19" ry="8" transform="rotate(-28 132 58)" fill="#9cb59e" opacity="0.72" />
+              <ellipse cx="98" cy="44" rx="16" ry="7" transform="rotate(-18 98 44)" fill="#8aa38c" opacity="0.65" />
+              <ellipse cx="268" cy="58" rx="19" ry="8" transform="rotate(28 268 58)" fill="#9cb59e" opacity="0.72" />
+              <ellipse cx="302" cy="44" rx="16" ry="7" transform="rotate(18 302 44)" fill="#8aa38c" opacity="0.65" />
+              <!-- Center peony -->
+              <circle cx="200" cy="52" r="25" fill="#e8a5b2" opacity="0.86" />
+              <circle cx="191" cy="47" r="16" fill="#f3c4ce" opacity="0.92" />
+              <circle cx="209" cy="49" r="15" fill="#f6d2d9" opacity="0.88" />
+              <circle cx="200" cy="56" r="12" fill="#d98296" opacity="0.85" />
+              <circle cx="200" cy="52" r="5" fill="#d4a359" />
+              <!-- Side roses -->
+              <circle cx="150" cy="54" r="14" fill="#f2c6b6" opacity="0.88" />
+              <circle cx="150" cy="54" r="4.5" fill="#d4a359" />
+              <circle cx="250" cy="54" r="14" fill="#f2c6b6" opacity="0.88" />
+              <circle cx="250" cy="54" r="4.5" fill="#d4a359" />
+              <!-- Gold accents -->
+              <circle cx="173" cy="28" r="2.6" fill="#c99a52" />
+              <circle cx="227" cy="28" r="2.6" fill="#c99a52" />
+              <circle cx="118" cy="25" r="2.1" fill="#c99a52" />
+              <circle cx="282" cy="25" r="2.1" fill="#c99a52" />
+            </g>
+          </svg>
+
+          <div class="center-content">
+            <p class="eyebrow">For a Wonderful Mother-in-Law</p>
+            <h1 class="script-title">Happy Birthday</h1>
+            <div class="divider" aria-hidden="true">
+              <span class="divider-line"></span>
+              <span>&#10022;</span>
+              <span class="divider-line"></span>
+            </div>
+            <p class="recipient-front">Dear Pratibha Raj</p>
+            <div class="tap-pill">Tap to Open Your Card &#10024;</div>
+          </div>
+
+          <svg viewBox="0 0 400 110" class="floral-svg floral-bottom" aria-hidden="true">
+            <g opacity="0.85">
+              <path d="M200,96 C168,70 118,64 68,32" fill="none" stroke="#8aa38c" stroke-width="2" />
+              <path d="M200,96 C232,70 282,64 332,32" fill="none" stroke="#8aa38c" stroke-width="2" />
+              <ellipse cx="132" cy="58" rx="18" ry="7.5" transform="rotate(-28 132 58)" fill="#9cb59e" opacity="0.65" />
+              <ellipse cx="268" cy="58" rx="18" ry="7.5" transform="rotate(28 268 58)" fill="#9cb59e" opacity="0.65" />
+              <circle cx="200" cy="54" r="19" fill="#e8a5b2" opacity="0.8" />
+              <circle cx="200" cy="54" r="4" fill="#d4a359" />
+              <circle cx="155" cy="56" r="11" fill="#f2c6b6" opacity="0.8" />
+              <circle cx="245" cy="56" r="11" fill="#f2c6b6" opacity="0.8" />
+            </g>
+          </svg>
+        </section>
+
+        <!-- INSIDE MESSAGE -->
+        <section class="card-face card-back">
+          <div class="gold-frame" aria-hidden="true"></div>
+
+          <div style="position: relative; z-index: 2; text-align: center;">
+            <p class="eyebrow" style="margin-bottom: 0;">With Love &amp; Gratitude</p>
+          </div>
+
+          <div class="center-content">
+            <h2 class="inside-salutation">Dearest Pratibha Raj,</h2>
+            <p class="inside-message">
+              Wishing you the happiest of birthdays! Thank you for your endless warmth, kindness, and for filling our lives with so much love.
+            </p>
+            <p class="inside-message">
+              May this coming year bring you abundant health, peaceful moments, and all the joy you so effortlessly give to everyone around you.
+            </p>
+
+            <div class="closing-block">
+              <p class="closing-label">With all our love,</p>
+              <p class="signature">Dipanshu, Apoorva and Ananya</p>
+            </div>
+          </div>
+
+          <div class="sparkles-bottom" aria-hidden="true">&#10022; &#10022; &#10022;</div>
+        </section>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="toggleBtn" class="btn btn-primary" type="button">Open Card</button>
+      <button id="petalsBtn" class="btn" type="button">&#10024; Celebrate</button>
+    </div>
+  </main>
+
+  <script>
+    const flipper = document.getElementById('cardFlipper');
+    const toggleBtn = document.getElementById('toggleBtn');
+    const petalsBtn = document.getElementById('petalsBtn');
+    let isOpen = false;
+
+    function toggleCard() {
+      isOpen = !isOpen;
+      flipper.classList.toggle('is-open', isOpen);
+      toggleBtn.textContent = isOpen ? 'Show Cover' : 'Open Card';
+      if (isOpen) launchPetals(56);
+    }
+
+    flipper.addEventListener('click', toggleCard);
+    flipper.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleCard();
+      }
+    });
+    toggleBtn.addEventListener('click', toggleCard);
+
+    // Floating petals & golden sparkles
+    const canvas = document.getElementById('petalCanvas');
+    const ctx = canvas.getContext('2d');
+    const colors = ['#e8a5b2', '#f3c4ce', '#d4a359', '#f2c6b6', '#e6b89c'];
+    let petals = [];
+    let animId = null;
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function launchPetals(count = 40) {
+      for (let i = 0; i < count; i++) {
+        petals.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 180,
+          r: 4 + Math.random() * 6.5,
+          vx: (Math.random() - 0.5) * 1.4,
+          vy: 1.3 + Math.random() * 2.1,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.07,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 0.92,
+          sparkle: Math.random() < 0.22
+        });
+      }
+      if (!animId) animate();
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      petals = petals.filter(p => p.y < canvas.height + 30 && p.alpha > 0.02);
+      for (const p of petals) {
+        p.x += p.vx + Math.sin(p.y * 0.022) * 0.55;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        if (p.y > canvas.height * 0.78) p.alpha -= 0.014;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        if (p.sparkle) {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.r * 0.35, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+      if (petals.length > 0) {
+        animId = requestAnimationFrame(animate);
+      } else {
+        animId = null;
+      }
+    }
+
+    petalsBtn.addEventListener('click', () => launchPetals(48));
+
+    // Gentle welcome petals on load
+    setTimeout(() => launchPetals(28), 450);
+  </script>
+</body>
+</html>
